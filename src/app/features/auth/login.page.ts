@@ -82,7 +82,7 @@ import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme
 
           <div class="hint muted">
             Demo: any email and password works. Suggestion:
-            <button type="button" class="link" (click)="fill('daniel.kramer@netguard.io')">daniel.kramer&#64;netguard.io</button>
+            <button type="button" class="link" (click)="fill('fulano.silva@netguard.io')">fulano.silva&#64;netguard.io</button>
           </div>
         </form>
       </section>
@@ -126,8 +126,14 @@ import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme
     }
 
     .form-side { display: flex; flex-direction: column; padding: 36px 48px; background: var(--bg-elev-1); }
-    @media (max-width: 720px) { .form-side { padding: 24px; } }
-    .form-top { display: flex; align-items: center; gap: 12px; justify-content: flex-end; }
+    @media (max-width: 720px) { .form-side { padding: 22px 18px; } }
+    @media (max-width: 480px) {
+      .form-side { padding: 18px 14px; }
+      .form-top .muted { display: none; }
+      .form-top { justify-content: space-between; }
+      .form h2 { font-size: 22px; }
+    }
+    .form-top { display: flex; align-items: center; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
     .form-top .muted { margin-right: auto; font-size: 13px; }
     .link { color: var(--accent); font-weight: 500; background: transparent; border: none; cursor: pointer; padding: 0; font-size: 13px; }
 
@@ -146,7 +152,7 @@ export class LoginPage {
   private auth = inject(AuthService);
   private router = inject(Router);
 
-  email = 'daniel.kramer@netguard.io';
+  email = 'fulano.silva@netguard.io';
   password = 'demo';
 
   loading = signal(false);

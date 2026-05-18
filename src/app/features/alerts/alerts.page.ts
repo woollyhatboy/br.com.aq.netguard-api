@@ -62,7 +62,7 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
     .chip[data-level='Warning'].active  { background: var(--warning-soft); color: var(--warning); }
 
     .alerts { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-    .alert { display: grid; grid-template-columns: 140px 1fr auto; gap: 20px; padding: 18px 22px; align-items: start; transition: transform var(--dur-fast) var(--ease); border-left: 3px solid transparent; }
+    .alert { display: grid; grid-template-columns: 140px 1fr 160px; gap: 20px; padding: 18px 22px; align-items: stretch; transition: transform var(--dur-fast) var(--ease); border-left: 3px solid transparent; }
     .alert:hover { transform: translateY(-1px); }
     .alert[data-level='Critical'] { border-left-color: var(--danger); }
     .alert[data-level='Warning']  { border-left-color: var(--warning); }
@@ -70,11 +70,17 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
     .body h3 { font-size: 14px; margin: 6px 0; }
     .body p  { font-size: 12px; margin: 0; }
     .region { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 600; }
-    .right { display: flex; gap: 8px; }
-    .btn.sm { padding: 6px 12px; font-size: 12px; }
+    .right { display: flex; flex-direction: column; gap: 8px; }
+    .right .btn { flex: 1; width: 100%; justify-content: center; }
+    .btn.sm { padding: 8px 12px; font-size: 12px; }
     @media (max-width: 800px) {
-      .alert { grid-template-columns: 1fr; }
-      .right { justify-content: flex-end; }
+      .alert { grid-template-columns: 1fr; gap: 14px; padding: 16px; align-items: stretch; }
+      .left { flex-direction: row; align-items: center; gap: 12px; }
+      .right { flex-direction: row; justify-content: flex-end; flex-wrap: wrap; }
+      .right .btn { flex: 1; justify-content: center; min-width: 0; }
+    }
+    @media (max-width: 720px) {
+      .filters { flex-wrap: wrap; }
     }
   `],
 })

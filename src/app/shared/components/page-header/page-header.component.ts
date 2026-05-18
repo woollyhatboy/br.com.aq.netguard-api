@@ -18,7 +18,14 @@ import { Component, input } from '@angular/core';
     .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
     h1 { font-size: 26px; }
     p { margin: 6px 0 0; font-size: 14px; }
-    .actions { display: flex; gap: 10px; align-items: center; }
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    @media (max-width: 720px) {
+      .header { gap: 14px; margin-bottom: 18px; align-items: stretch; }
+      h1 { font-size: 21px; }
+      p { font-size: 13px; }
+      .actions { width: 100%; }
+      .actions ::ng-deep .btn { flex: 1; justify-content: center; }
+    }
   `],
 })
 export class PageHeaderComponent {

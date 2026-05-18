@@ -77,7 +77,7 @@ export const MOCK_ALERTS: Alert[] = [
 ];
 
 export const MOCK_USERS: User[] = [
-  { id: 'u-001', fullName: 'Daniel Kramer',  email: 'daniel.kramer@netguard.io', userName: 'daniel.k',  role: 'Admin',    isActive: true,  avatarColor: '#5b8cff' },
+  { id: 'u-001', fullName: 'fulano Silva',   email: 'fulano.silva@netguard.io',  userName: 'fulano.s',  role: 'Admin',    isActive: true,  avatarColor: '#5b8cff' },
   { id: 'u-002', fullName: 'Marina Souza',   email: 'marina.s@netguard.io',      userName: 'marina.s',  role: 'Manager',  isActive: true,  avatarColor: '#10b981' },
   { id: 'u-003', fullName: 'Rafael Lima',    email: 'rafael.l@netguard.io',      userName: 'rafael.l',  role: 'Operator', isActive: true,  avatarColor: '#f59e0b' },
   { id: 'u-004', fullName: 'Camila Andrade', email: 'camila.a@netguard.io',      userName: 'camila.a',  role: 'Operator', isActive: false, avatarColor: '#ef4444' },

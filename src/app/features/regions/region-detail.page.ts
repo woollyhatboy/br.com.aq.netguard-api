@@ -62,6 +62,7 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
         <div class="card panel">
           <div class="panel-head"><h2>Associated equipment</h2></div>
           @if (equipments().length) {
+            <div class="table-wrap">
             <table class="mini">
               <thead><tr><th>Name</th><th>Type</th><th>Status</th><th class="num">Risk</th></tr></thead>
               <tbody>
@@ -75,6 +76,7 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
                 }
               </tbody>
             </table>
+            </div>
           } @else { <ng-loading-state [rows]="3" /> }
         </div>
 
@@ -152,6 +154,13 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
     .alerts strong { display: block; font-size: 13px; }
     .alerts p { margin: 4px 0; font-size: 12px; }
     .alerts small { font-size: 11px; }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .panel { padding: 16px; }
+      .panel-head { margin-bottom: 12px; }
+      table.mini { min-width: 480px; }
+    }
   `],
 })
 export class RegionDetailPage implements OnInit {

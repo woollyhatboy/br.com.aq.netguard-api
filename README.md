@@ -17,7 +17,7 @@ npm start
 # http://localhost:4200
 ```
 
-**Login**: qualquer e-mail e senha entram. Use `daniel.kramer@netguard.io` para entrar como Admin.
+**Login**: qualquer e-mail e senha entram. Use `fulano.silva@netguard.io` para entrar como Admin.
 
 ## O que está incluído
 

@@ -90,7 +90,7 @@ import { LoadingStateComponent } from '../../shared/components/loading-state/loa
   styles: [`
     :host { display: block; }
     .filters { display: flex; gap: 12px; padding: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
-    .search { flex: 1; min-width: 240px; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg-elev-2); color: var(--text-muted); }
+    .search { flex: 1; min-width: 240px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg-elev-2); color: var(--text-muted); }
     .search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
     .bare { flex: 1; background: transparent; border: none; outline: none; color: var(--text-primary); font-size: 14px; }
     .chips { display: flex; gap: 6px; }
@@ -106,8 +106,8 @@ import { LoadingStateComponent } from '../../shared/components/loading-state/loa
     .chip[data-level='Critical'].active { background: var(--danger-soft); color: var(--danger); }
 
     .table-card { padding: 0; overflow: hidden; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; min-width: 880px; }
     th, td { padding: 14px 18px; text-align: left; font-size: 13px; vertical-align: middle; }
     th { background: var(--bg-elev-2); color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
     tbody tr { border-bottom: 1px solid var(--border); transition: background var(--dur-fast) var(--ease); }
@@ -122,6 +122,15 @@ import { LoadingStateComponent } from '../../shared/components/loading-state/loa
     .score[data-level='Critical'] { color: var(--danger); }
     .btn.sm { padding: 6px 10px; font-size: 12px; }
     .footer { padding: 12px 18px; border-top: 1px solid var(--border); font-size: 12px; }
+
+    @media (max-width: 720px) {
+      .filters { padding: 12px; gap: 10px; }
+      .search { flex: 1 0 100%; min-width: 0; }
+      .chips { flex: 1 0 100%; flex-wrap: wrap; }
+      .filters select.input { max-width: 100% !important; flex: 1 0 100%; }
+      th, td { padding: 12px 14px; }
+      .footer { padding: 12px 14px; }
+    }
   `],
 })
 export class RegionsListPage implements OnInit {

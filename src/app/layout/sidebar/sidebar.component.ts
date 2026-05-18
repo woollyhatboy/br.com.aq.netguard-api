@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { LayoutService } from '../../core/services/layout.service';
 import { UserRole } from '../../core/models';
 
 interface NavItem { label: string; path: string; icon: string; roles: UserRole[]; }
@@ -10,7 +11,7 @@ interface NavItem { label: string; path: string; icon: string; roles: UserRole[]
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
   template: `
-    <aside class="sidebar">
+    <aside class="sidebar" [class.is-open]="layout.mobileNavOpen()">
       <div class="brand">
         <div class="logo">
           <svg viewBox="0 0 32 32" width="22" height="22">
@@ -22,6 +23,9 @@ interface NavItem { label: string; path: string; icon: string; roles: UserRole[]
           <strong>NetGuard</strong>
           <small>Predictive Ops</small>
         </div>
+        <button class="close-btn" type="button" aria-label="Close menu" (click)="layout.close()">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
 
       <nav>
@@ -29,7 +33,7 @@ interface NavItem { label: string; path: string; icon: string; roles: UserRole[]
         <ul>
           @for (item of visible(); track item.path) {
             <li>
-              <a [routerLink]="['/app', item.path]" routerLinkActive="active" class="nav-link">
+              <a [routerLink]="['/app', item.path]" routerLinkActive="active" class="nav-link" (click)="layout.close()">
                 <span class="ico" [innerHTML]="item.icon"></span>
                 <span>{{ item.label }}</span>
               </a>
@@ -43,8 +47,13 @@ interface NavItem { label: string; path: string; icon: string; roles: UserRole[]
         <small class="muted">Simulated session</small>
       </div>
     </aside>
+
+    @if (layout.mobileNavOpen()) {
+      <div class="backdrop" (click)="layout.close()"></div>
+    }
   `,
   styles: [`
+    :host { display: contents; }
     .sidebar {
       position: sticky; top: 0;
       width: 248px; height: 100vh;
@@ -52,12 +61,15 @@ interface NavItem { label: string; path: string; icon: string; roles: UserRole[]
       border-right: 1px solid var(--border);
       padding: 22px 16px;
       display: flex; flex-direction: column; gap: 22px;
+      flex-shrink: 0;
     }
     .brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px; }
-    .logo { width: 38px; height: 38px; border-radius: 11px; background: var(--accent-soft); display: inline-flex; align-items: center; justify-content: center; }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo { width: 38px; height: 38px; border-radius: 11px; background: var(--accent-soft); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; flex: 1; min-width: 0; }
     .brand-text strong { font-size: 15px; letter-spacing: -0.01em; }
     .brand-text small { font-size: 11px; color: var(--text-muted); }
+    .close-btn { display: none; width: 34px; height: 34px; border-radius: 8px; background: transparent; border: none; color: var(--text-secondary); align-items: center; justify-content: center; }
+    .close-btn:hover { background: var(--bg-elev-2); color: var(--text-primary); }
     nav { flex: 1; }
     .section-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; padding: 0 8px 8px; }
     ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -71,19 +83,40 @@ interface NavItem { label: string; path: string; icon: string; roles: UserRole[]
     }
     .nav-link:hover { background: var(--bg-elev-2); color: var(--text-primary); }
     .nav-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-    .ico { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; }
+    .ico { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .ico ::ng-deep svg { stroke: currentColor; fill: none; stroke-width: 1.8; }
     .footer { padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
     .role-pill { font-weight: 600; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
-    @media (max-width: 900px) {
+
+    /* Tablet — collapsed icon-only rail */
+    @media (max-width: 900px) and (min-width: 721px) {
       .sidebar { width: 72px; padding: 18px 8px; }
       .brand-text, .section-label, .nav-link span:last-child, .footer { display: none; }
       .nav-link { justify-content: center; }
+    }
+
+    /* Mobile — off-canvas drawer */
+    @media (max-width: 720px) {
+      .sidebar {
+        position: fixed; top: 0; left: 0; z-index: 50;
+        width: min(280px, 82vw);
+        transform: translateX(-105%);
+        transition: transform var(--dur-med) var(--ease);
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar.is-open { transform: translateX(0); }
+      .close-btn { display: inline-flex; }
+      .backdrop {
+        position: fixed; inset: 0; z-index: 40;
+        background: rgba(0, 0, 0, 0.45);
+        animation: fadeIn var(--dur-fast) var(--ease);
+      }
     }
   `],
 })
 export class SidebarComponent {
   readonly auth = inject(AuthService);
+  readonly layout = inject(LayoutService);
 
   private readonly items: NavItem[] = [
     { label: 'Dashboard',   path: 'dashboard',  icon: ICON.dashboard, roles: ['Admin', 'Manager'] },

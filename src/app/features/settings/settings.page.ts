@@ -59,6 +59,7 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
 
       <div class="card panel">
         <h2>Mock users</h2>
+        <div class="table-wrap">
         <table>
           <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
           <tbody>
@@ -72,6 +73,7 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
             }
           </tbody>
         </table>
+        </div>
       </div>
     </section>
   `,
@@ -94,11 +96,19 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
     .role-btn.active { background: var(--accent-soft); border-color: var(--accent); }
     .role-btn strong { display: block; margin-bottom: 4px; font-size: 13px; }
     .role-btn small { font-size: 11px; color: var(--text-muted); }
-    table { width: 100%; border-collapse: collapse; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; min-width: 480px; }
     th, td { padding: 10px 8px; text-align: left; font-size: 13px; border-bottom: 1px solid var(--border); }
     th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
     tr:last-child td { border-bottom: none; }
     .role-pill { font-size: 11px; padding: 3px 8px; background: var(--accent-soft); color: var(--accent); border-radius: var(--r-pill); font-weight: 600; }
+
+    @media (max-width: 720px) {
+      .panel { padding: 16px; }
+      .roles { grid-template-columns: 1fr; }
+      .row { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .profile { flex-direction: row; }
+    }
   `],
 })
 export class SettingsPage {

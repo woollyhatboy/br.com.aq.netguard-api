@@ -36,6 +36,7 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
       @if (loading()) {
         <div style="padding: 24px"><ng-loading-state [rows]="6" /></div>
       } @else {
+        <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -63,6 +64,7 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
             }
           </tbody>
         </table>
+        </div>
       }
     </div>
   `,
@@ -78,7 +80,8 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
     .chip[data-level='Offline'].active  { background: var(--danger-soft); color: var(--danger); }
 
     .card { padding: 0; overflow: hidden; }
-    table { width: 100%; border-collapse: collapse; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
     th, td { padding: 14px 18px; text-align: left; font-size: 13px; }
     th { background: var(--bg-elev-2); color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
     tbody tr { border-bottom: 1px solid var(--border); transition: background var(--dur-fast) var(--ease); }
@@ -90,6 +93,14 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
     .risk-bar > span[data-level='warn'] { background: var(--warning); }
     .risk-bar > span[data-level='crit'] { background: var(--danger); }
     .link { color: var(--accent); }
+
+    @media (max-width: 720px) {
+      .filters { flex-wrap: wrap; padding: 12px; gap: 10px; }
+      .filters .input { max-width: 100%; width: 100%; }
+      .chips { flex-wrap: wrap; }
+      th, td { padding: 12px 14px; }
+      .risk-bar { width: 60px; }
+    }
   `],
 })
 export class EquipmentsPage implements OnInit {

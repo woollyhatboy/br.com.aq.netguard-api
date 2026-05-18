@@ -121,15 +121,15 @@ import { LoadingStateComponent } from '../../shared/components/loading-state/loa
   `,
   styles: [`
     :host { display: block; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 16px; margin-bottom: 28px; }
     .grid-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 18px; }
     @media (max-width: 1080px) { .grid-2 { grid-template-columns: 1fr; } }
     .panel { padding: 22px; }
-    .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 12px; flex-wrap: wrap; }
     .panel-head h2 { font-size: 15px; }
     .link { color: var(--accent); font-size: 13px; font-weight: 500; }
 
-    .trend-legend { display: flex; gap: 24px; padding-top: 16px; margin-top: 8px; border-top: 1px solid var(--border); }
+    .trend-legend { display: flex; gap: 24px; padding-top: 16px; margin-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; }
     .trend-legend > div { display: flex; flex-direction: column; }
     .trend-legend strong { font-size: 18px; }
     .trend-legend strong.up { color: var(--success); }
@@ -154,6 +154,19 @@ import { LoadingStateComponent } from '../../shared/components/loading-state/loa
     .alert-msg { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
     .alert-msg strong { font-size: 13px; }
     .alert-msg span { color: var(--text-secondary); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+      .panel { padding: 16px; }
+      .panel-head { margin-bottom: 12px; }
+      .trend-legend { gap: 16px; }
+      .trend-legend strong { font-size: 16px; }
+      .rank-row { grid-template-columns: 26px 1fr auto; gap: 10px; padding: 10px 6px; }
+      .rank-row ng-status-badge { display: none; }
+      .alert-row { grid-template-columns: auto 1fr; padding: 10px 6px; }
+      .alert-row small { grid-column: 2; font-size: 11px; }
+      .alert-msg span { white-space: normal; }
+    }
   `],
 })
 export class DashboardPage implements OnInit {

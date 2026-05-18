@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
+import { LayoutService } from '../../core/services/layout.service';
 import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme-toggle.component';
 
 @Component({
@@ -9,6 +10,18 @@ import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme
   imports: [ThemeToggleComponent],
   template: `
     <header class="topbar">
+      <button class="hamburger" type="button" aria-label="Open menu" (click)="layout.toggle()">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="mobile-brand">
+        <svg viewBox="0 0 32 32" width="20" height="20">
+          <path fill="var(--accent)" d="M16 2 4 8v8c0 7.4 5.1 13.4 12 14 6.9-.6 12-6.6 12-14V8L16 2z"/>
+          <path fill="white" d="m13.5 21-4-4 1.8-1.8 2.2 2.2 6.7-6.7 1.8 1.8z"/>
+        </svg>
+        <strong>NetGuard</strong>
+      </div>
+
       <div class="search">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input class="bare" type="search" placeholder="Search regions, alerts, equipment..." />
@@ -80,11 +93,42 @@ import { ThemeToggleComponent } from '../../shared/components/theme-toggle/theme
     .menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; padding: 6px; }
     .menu-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: transparent; border: none; color: var(--text-primary); font-size: 13px; }
     .menu-item:hover { background: var(--accent-soft); color: var(--accent); }
-    @media (max-width: 720px) { .meta { display: none; } }
+
+    .hamburger {
+      display: none;
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--bg-elev-2); border: 1px solid var(--border);
+      color: var(--text-secondary);
+      align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .hamburger:hover { color: var(--accent); border-color: var(--accent); }
+
+    .mobile-brand { display: none; align-items: center; gap: 8px; }
+    .mobile-brand strong { font-size: 15px; letter-spacing: -0.01em; }
+
+    @media (max-width: 900px) {
+      .topbar { padding: 12px 16px; gap: 12px; }
+      .search { max-width: none; }
+    }
+    @media (max-width: 720px) {
+      .hamburger { display: inline-flex; }
+      .meta { display: none; }
+      .search { padding: 8px 12px; }
+      .search input::placeholder { font-size: 13px; }
+    }
+    @media (max-width: 480px) {
+      .search { display: none; }
+      .mobile-brand { display: inline-flex; flex: 1; justify-content: center; }
+      .right { gap: 8px; }
+      .icon-btn { width: 36px; height: 36px; }
+      .user { padding: 4px; }
+    }
   `],
 })
 export class TopbarComponent {
   readonly auth = inject(AuthService);
+  readonly layout = inject(LayoutService);
   private readonly router = inject(Router);
   readonly menuOpen = signal(false);
 
