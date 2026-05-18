@@ -1,0 +1,1 @@
+import{C as a,P as n,Vb as i,m as o}from"./chunk-VNTNLTIN.js";var t=class t{list(){return o([...i].sort((r,e)=>+new Date(e.createdAt)-+new Date(r.createdAt))).pipe(a(200))}byRegion(r){return o(i.filter(e=>e.regionId===r)).pipe(a(150))}};t.\u0275fac=function(e){return new(e||t)},t.\u0275prov=n({token:t,factory:t.\u0275fac,providedIn:"root"});var f=t;export{f as a};
